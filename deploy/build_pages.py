@@ -26,15 +26,11 @@ def main():
   <meta name="referrer" content="no-referrer">
   <title>Оптимизация аватаров</title>
   <style>
-    body {{ margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr);
-      background: #101725; color: #e7eefb; font: 16px system-ui, sans-serif; }}
-    header {{ padding: .65rem 1rem; text-align: right; }}
-    a {{ color: #a9cbff; }}
-    iframe {{ width: 100%; height: 100%; border: 0; }}
+    body {{ margin: 0; height: 100dvh; background: #101725; }}
+    iframe {{ display: block; width: 100%; height: 100%; border: 0; }}
   </style>
 </head>
 <body>
-  <header><a href="{origin}/" target="_blank" rel="noopener noreferrer">Открыть оптимизатор отдельно</a></header>
   <iframe src="{origin}/" title="Оптимизация аватаров"></iframe>
 </body>
 </html>
