@@ -18,12 +18,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Build site
         env:
           API_ORIGIN: ${{ vars.AVATAR_API_ORIGIN }}
-        run: python3 deploy/build_pages.py --api-origin "$API_ORIGIN" --output pages-output
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          url = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/contents/deploy/build_pages.py?ref={os.environ['GITHUB_SHA']}"
+          request = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              from pathlib import Path
+              Path("build_pages.py").write_bytes(base64.b64decode(json.load(response)["content"]))
+          PY
+          python3 build_pages.py --api-origin "$API_ORIGIN" --output pages-output
       - uses: actions/upload-pages-artifact@v4
         with:
           path: pages-output
